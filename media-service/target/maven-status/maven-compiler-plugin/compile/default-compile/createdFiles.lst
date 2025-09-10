@@ -1,0 +1,4 @@
+com\example\cms\media\web\PresignResponse.class
+com\example\cms\media\MediaServiceApplication.class
+com\example\cms\media\web\MediaController.class
+com\example\cms\media\web\PresignRequest.class

@@ -1,0 +1,257 @@
+{
+	"info": {
+		"_postman_id": "2c0845a5-7541-4fe3-8d47-00c2a8703531",
+		"name": "CMS Platform — Through API Gateway (Eureka)",
+		"description": "All requests go through the API Gateway on port 8088. Services resolve via Eureka.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "41256960"
+	},
+	"item": [
+		{
+			"name": "Content (via Gateway)",
+			"item": [
+				{
+					"name": "Create Content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 201', function(){ pm.response.to.have.status(201); });",
+									"var json = {}; try { json = pm.response.json(); } catch(e) {}",
+									"if (json && json.id) { pm.collectionVariables.set('contentId', json.id); }",
+									"pm.expect(pm.collectionVariables.get('contentId')).to.not.be.empty;"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"In-depth with Thmanyah\",\n  \"description\": \"Long-form interview...\",\n  \"type\": \"PODCAST\",\n  \"language\": \"ar\",\n  \"durationSeconds\": 3600,\n  \"publishDate\": \"2025-08-01T00:00:00Z\",\n  \"category\": \"Culture\",\n  \"assets\": [\n    {\n      \"assetType\": \"THUMBNAIL\",\n      \"objectKey\": \"thumbs/demo.png\",\n      \"mimeType\": \"image/png\"\n    }\n  ]\n}"
+						},
+						"url": "{{gateway_base}}/api/v1/contents"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Content by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{gateway_base}}/api/v1/contents/{{contentId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"In-depth with Thmanyah (Edited)\",\n  \"description\": \"Updated description\",\n  \"type\": \"PODCAST\",\n  \"language\": \"ar\",\n  \"durationSeconds\": 3650,\n  \"publishDate\": \"2025-08-02T00:00:00Z\",\n  \"category\": \"Culture\",\n  \"assets\": []\n}"
+						},
+						"url": "{{gateway_base}}/api/v1/contents/{{contentId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{gateway_base}}/api/v1/contents/{{contentId}}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Search (via Gateway)",
+			"item": [
+				{
+					"name": "Search",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{gateway_base}}/api/v1/search?q={{q}}&page={{page}}&size={{size}}",
+							"host": [
+								"{{gateway_base}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "{{q}}"
+								},
+								{
+									"key": "page",
+									"value": "{{page}}"
+								},
+								{
+									"key": "size",
+									"value": "{{size}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Media (via Gateway)",
+			"item": [
+				{
+					"name": "Presign Upload (placeholder)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bucket\": \"cms\",\n  \"objectKey\": \"videos/123.mp4\",\n  \"mimeType\": \"video/mp4\"\n}"
+						},
+						"url": "{{gateway_base}}/api/v1/media/presign"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Ingestion (via Gateway)",
+			"item": [
+				{
+					"name": "Import YouTube (stub)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": "{{gateway_base}}/api/v1/ingestion/youtube/{{videoId}}"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "gateway_base",
+			"value": "http://localhost:8088",
+			"type": "string"
+		},
+		{
+			"key": "contentId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "q",
+			"value": "Thmanyah",
+			"type": "string"
+		},
+		{
+			"key": "page",
+			"value": "0",
+			"type": "string"
+		},
+		{
+			"key": "size",
+			"value": "10",
+			"type": "string"
+		},
+		{
+			"key": "videoId",
+			"value": "dQw4w9WgXcQ",
+			"type": "string"
+		}
+	]
+}

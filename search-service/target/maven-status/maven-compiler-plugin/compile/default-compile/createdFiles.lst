@@ -1,0 +1,8 @@
+com\example\cms\search\service\SearchIndexer.class
+com\example\cms\search\web\SearchController.class
+com\example\cms\search\config\ElasticsearchIndexConfig.class
+com\example\cms\search\model\ContentDocument.class
+com\example\cms\search\events\ContentEventsConsumer.class
+com\example\cms\search\client\ContentClient.class
+com\example\cms\search\SearchServiceApplication.class
+com\example\cms\search\web\SearchController$SearchResponse.class

@@ -1,0 +1,9 @@
+com\example\cms\content\domain\ContentType.class
+com\example\cms\content\domain\AssetType.class
+com\example\cms\content\service\ContentService.class
+com\example\cms\content\web\ContentController.class
+com\example\cms\content\config\KafkaTopics.class
+com\example\cms\content\domain\ContentAsset.class
+com\example\cms\content\domain\Content.class
+com\example\cms\content\ContentServiceApplication.class
+com\example\cms\content\repo\ContentRepository.class

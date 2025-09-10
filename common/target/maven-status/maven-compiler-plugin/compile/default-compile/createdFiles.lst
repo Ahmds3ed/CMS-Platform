@@ -1,0 +1,3 @@
+com\example\cms\common\dto\AssetDto.class
+com\example\cms\common\events\ContentEvent.class
+com\example\cms\common\dto\ContentDto.class

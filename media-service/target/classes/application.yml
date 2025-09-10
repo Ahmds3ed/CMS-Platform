@@ -1,0 +1,15 @@
+server: { port: 8082 }
+spring: { application: { name: media-service } }
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1         # <-- forces 127.0.0.1
+    hostname: 127.0.0.1           # <-- override Windows hostname (prevents ...mshome.net)
+    instance-id: ${spring.application.name}:${server.port}
+    metadata-map:
+      management.port: ${server.port}

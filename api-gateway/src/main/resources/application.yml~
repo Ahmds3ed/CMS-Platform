@@ -1,0 +1,81 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: api-gateway
+
+  # ✅ NEW prefix for all Gateway properties
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: content-route
+              uri: lb://content-service
+              predicates:
+                - Path=/api/v1/contents/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials RETAIN_FIRST
+                - AddRequestHeader=X-Request-Source, gateway
+
+            - id: search-route
+              uri: lb://search-service
+              predicates:
+                - Path=/api/v1/search/**
+              filters:
+                - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials RETAIN_FIRST
+
+            - id: media-route
+              uri: lb://media-service
+              predicates:
+                - Path=/api/v1/media/**
+
+            - id: ingestion-route
+              uri: lb://ingestion-service
+              predicates:
+                - Path=/api/v1/ingestion/**
+
+          # Discovery locator (auto routes /{serviceId}/** if you want)
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+          # Optional: global CORS for a local frontend
+          # globalcors:
+          #   corsConfigurations:
+          #     "[/**]":
+          #       allowedOrigins: "http://localhost:3000"
+          #       allowedMethods: "*"
+          #       allowedHeaders: "*"
+          #       allowCredentials: true
+
+    # Optional dev tweak: faster loadbalancer cache refresh
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+  main:
+    web-application-type: reactive
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      probes:
+        enabled: true

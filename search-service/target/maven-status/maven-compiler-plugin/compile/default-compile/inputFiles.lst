@@ -1,0 +1,7 @@
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\client\ContentClient.java
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\config\ElasticsearchIndexConfig.java
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\events\ContentEventsConsumer.java
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\model\ContentDocument.java
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\SearchServiceApplication.java
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\service\SearchIndexer.java
+D:\8888888888\cms-platform\search-service\src\main\java\com\example\cms\search\web\SearchController.java

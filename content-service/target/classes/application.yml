@@ -1,0 +1,31 @@
+server: { port: 8081 }
+spring:
+  application: { name: content-service }
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/cms?sslmode=disable
+    username: cms
+    password: cms
+    hikari: { initializationFailTimeout: 0, connectionTimeout: 20000 }
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate: { ddl-auto: update }
+    properties: { hibernate.jdbc.time_zone: UTC }
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties: { spring.json.add.type.headers: false }
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1         # <-- forces 127.0.0.1
+    hostname: 127.0.0.1           # <-- override Windows hostname (prevents ...mshome.net)
+    instance-id: ${spring.application.name}:${server.port}
+    metadata-map:
+      management.port: ${server.port}

@@ -1,0 +1,32 @@
+
+spring:
+  application: { name: search-service }
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: search-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.example.cms.common.events
+        spring.json.value.default.type: com.example.cms.common.events.ContentEvent
+  elasticsearch:
+    uris: http://127.0.0.1:9200
+    connection-timeout: 5s
+    socket-timeout: 60s
+content: { service: { url: http://localhost:8081 } }
+server: { port: 8083 }
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1         # <-- forces 127.0.0.1
+    hostname: 127.0.0.1           # <-- override Windows hostname (prevents ...mshome.net)
+    instance-id: ${spring.application.name}:${server.port}
+    metadata-map:
+      management.port: ${server.port}
